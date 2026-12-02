@@ -50,8 +50,7 @@ local Elements = {
 	Label = require(script.src.Elements.Label),
 	Paragraph = require(script.src.Elements.Paragraph),
 	Divider = require(script.src.Elements.Divider),
-	FilterableList = require(script.src.Elements.FilterableList),
-	DropdownLegacy = require(script.src.Elements.DropdownLegacy)
+	FilterableList = require(script.src.Elements.FilterableList)
 }
 
 -- ============================================
@@ -70,13 +69,9 @@ Animator:Initialize(TweenService)
 -- Initialize State
 State:Initialize()
 
--- Prepare lightweight logger for configuration module
+-- Prepare lightweight logger for configuration module (prints only with debug on)
 local function configLogger(...)
-	if Debug and Debug.Print then
-		Debug:Print(...)
-	else
-		print("[RvrseUI]", ...)
-	end
+	Debug:Print(...)
 end
 
 -- Initialize configuration module with required dependencies
@@ -438,7 +433,7 @@ function RvrseUI:Destroy()
 		})
 	end
 
-	print("[RvrseUI] All interfaces destroyed")
+	Debug:Print("All interfaces destroyed")
 end
 
 -- Toggle UI visibility
@@ -577,10 +572,11 @@ end
 -- INITIALIZATION COMPLETE
 -- ============================================
 
-print("[RvrseUI] ✅ Modular architecture loaded successfully")
-print("[RvrseUI] 📦 Version:", Version.Full)
-print("[RvrseUI] 🔨 Build:", Version.Build)
-print("[RvrseUI] 🔑 Hash:", Version.Hash)
-print("[RvrseUI] 📡 Channel:", Version.Channel)
+-- Debug only: with debug off RvrseUI prints nothing (CLAUDE.md warning #0e).
+Debug:Print("✅ Modular architecture loaded successfully")
+Debug:Print("📦 Version:", Version.Full)
+Debug:Print("🔨 Build:", Version.Build)
+Debug:Print("🔑 Hash:", Version.Hash)
+Debug:Print("📡 Channel:", Version.Channel)
 
 return RvrseUI
