@@ -1,0 +1,33 @@
+{
+  "version": {
+    "major": 4,
+    "minor": 10,
+    "patch": 3,
+    "full": "4.10.3",
+    "build": "20261202a",
+    "hash": "RVTABLET103",
+    "channel": "Stable"
+  },
+  "release": {
+    "date": "2026-12-02",
+    "name": "Tablet Touch"
+  },
+  "compatibility": {
+    "roblox": "Latest",
+    "luau": "0.6+",
+    "mobile": true,
+    "tablet": true,
+    "desktop": true,
+    "console": false
+  },
+  "download": {
+    "url": "https://raw.githubusercontent.com/CoderRvrse/RvrseUI/main/RvrseUI.lua",
+    "size_kb": 434,
+    "format": "lua"
+  },
+  "repository": {
+    "url": "https://github.com/CoderRvrse/RvrseUI",
+    "issues": "https://github.com/CoderRvrse/RvrseUI/issues",
+    "license": "MIT"
+  }
+}

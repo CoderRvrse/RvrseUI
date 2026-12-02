@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RvrseUI &middot; Production-Ready Roblox UI Toolkit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta
+      name="description"
+      content="RvrseUI is a modern Roblox UI framework with Lucide icons, advanced color pickers, unified dropdowns, automatic configuration saving, and a built-in key system."
+    />
+  </head>
+  <body>
+    <div class="bubble-field" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="wrapper">
+      <nav>
+        <div class="nav-brand">
+          <a href="#top"><strong>RvrseUI</strong></a>
+          <span>Executor Ops Toolkit</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="#quick-start">Quick Start</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#elements">Elements</a></li>
+          <li><a href="#advanced">Advanced</a></li>
+          <li><a href="#resources">Resources</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="cta" href="https://github.com/CoderRvrse/RvrseUI" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </nav>
+
+      <header class="hero" id="top">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-badge">v4.10.3 &middot; Production Ready</span>
+            <h1>Operator UI Toolkit for Roblox Executors</h1>
+            <p>
+              Build neon dashboards, hydrate Lucide-powered tabs, and wire key systems in minutes. RvrseUI ships with the same cyber grid aesthetic players expect from premium executors.
+            </p>
+            <div class="hero-actions">
+              <a class="pill pill-primary" href="#quick-start">Launch the setup</a>
+              <a class="pill pill-ghost" href="#elements">See every element</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-card">
+                <span>Build Size</span>
+                <strong>575 KB</strong>
+              </div>
+              <div class="stat-card">
+                <span>Elements</span>
+                <strong>11</strong>
+              </div>
+              <div class="stat-card">
+                <span>Config Runtime</span>
+                <strong>Auto-Save</strong>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="holo-frame">
+              <video class="hero-video" autoplay playsinline muted loop controls poster="https://raw.githubusercontent.com/CoderRvrse/RvrseUI/main/assets/banner.png">
+                <source src="RvrseUI.mp4" type="video/mp4" />
+                <p>Your browser doesn't support embedded videos. <a href="RvrseUI.mp4">Download the showcase.</a></p>
+              </video>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="quick-start">
+        <div class="section-heading">
+          <span>Quick Start</span>
+          <h2>Drop this in. Neon UI appears.</h2>
+          <p>Paste the script into any executor or Studio to spawn a modern dashboard with Lucide icons, auto-save, and ready-made sections.</p>
+        </div>
+        <div class="code-block" data-copy-container>
+          <div class="code-block-header">
+            <small>loadstring</small>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+<pre><code>local RvrseUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/CoderRvrse/RvrseUI/main/RvrseUI.lua"))()
+
+local Window = RvrseUI:CreateWindow({
+    Name = "My Hub",
+    Icon = "lucide://layout-dashboard",
+    Theme = "Dark",
+    ToggleUIKeybind = "K",
+
+    -- Your Discord, read by the main window's badge AND
+    -- the key window's footer. Omit it and players see
+    -- the RvrseUI community invite; set false for none.
+    DiscordInvite = "https://discord.gg/yourserver",
+
+    ConfigurationSaving = {
+        Enabled = true,
+        FolderName = "MyHub",
+        FileName = "Config.json"
+    }
+})
+
+local Tab = Window:CreateTab({ Title = "Main", Icon = "lucide://home" })
+local Section = Tab:CreateSection("Player")
+
+Section:CreateSlider({
+    Text = "Walk Speed",
+    Min = 16,
+    Max = 100,
+    Default = 16,
+    Flag = "WalkSpeed",
+    OnChanged = function(speed)
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = speed
+    end
+})
+
+Window:Show() -- loads config then renders UI</code></pre>
+        </div>
+        <ul class="badge-list" style="margin-top: 24px">
+          <li>Copy/Paste friendly</li>
+          <li>Auto-loads saved flags</li>
+          <li>Tab + Section Builder</li>
+          <li>Lucide + Emoji icons</li>
+        </ul>
+      </section>
+
+      <section id="features">
+        <div class="section-heading">
+          <span>Feature Highlights</span>
+          <h2>Everything glows, everything saves.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="glass-card">
+            <h3>Lucide Icon System</h3>
+            <p>Unified sprite atlas with Roblox asset fallbacks. Tabs, notifications, and badges share the same neon lane.</p>
+          </article>
+          <article class="glass-card">
+            <h3>Configuration Profiles</h3>
+            <p>Flag-based auto-save, SSD-fast load, and profile tabs so users swap presets without retyping.</p>
+          </article>
+          <article class="glass-card">
+            <h3>Advanced Color Picker</h3>
+            <p>RGB, HSV, and Hex stay in sync with holographic previews. Simple mode available for fast presets.</p>
+          </article>
+          <article class="glass-card">
+            <h3>Unified Dropdowns</h3>
+            <p>Single and multi-select share one overlay component with checkbox UX and ZIndex-safe rendering.</p>
+          </article>
+          <article class="glass-card">
+            <h3>Key System Built-In</h3>
+            <p>Local keys, server-checked licences, and a built-in free-key run &mdash; no extra modules. The key window is a real window: it fits a phone, it moves, it closes.</p>
+          </article>
+          <article class="glass-card">
+            <h3>Your Discord, One Line</h3>
+            <p>Set <code>DiscordInvite</code> once in <code>CreateWindow</code>. The main window&rsquo;s badge <em>and</em> the key window&rsquo;s footer both use it &mdash; one definition, so they can never drift apart.</p>
+            <div class="mini-code" data-copy-container>
+              <button class="copy-btn floating" type="button">Copy</button>
+<pre><code>DiscordInvite = "https://discord.gg/yourserver"</code></pre>
+            </div>
+            <p><a href="#docs">Full example and all three states &rarr;</a></p>
+          </article>
+          <article class="glass-card">
+            <h3>Notifications + Theme</h3>
+            <p>Priority-aware toasts, theme swaps, and customizable token icons keep polish consistent.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="elements">
+        <div class="section-heading">
+          <span>Elements</span>
+          <h2>Copy, Paste, Customize</h2>
+          <p>Each tile is a mini playbook: description, best use, and a script you can drop into any section.</p>
+        </div>
+        <div class="demo-grid">
+          <article class="demo-card">
+            <header>
+              <span class="tag-pill">Button</span>
+              <h3>Fire instant actions</h3>
+              <p>Use for teleports, purchases, or one-shot utilities.</p>
+            </header>
+            <ul class="demo-meta">
+              <li><strong>API</strong> Section:CreateButton</li>
+              <li><strong>Best for</strong> Quick callbacks</li>
+            </ul>
+            <div class="mini-code" data-copy-container>
+              <button class="copy-btn floating" type="button">Copy</button>
+<pre><code>Section:CreateButton({
+    Text = "Teleport",
+    Icon = "lucide://flash",
+    Callback = function()
+        print("Launch player")
+    end
+})</code></pre>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <header>
+              <span class="tag-pill">Toggle</span>
+              <h3>Persistent on/off</h3>
+              <p>Persists to disk and can lock conflicting controls.</p>
+            </header>
+            <ul class="demo-meta">
+              <li><strong>API</strong> Section:CreateToggle</li>
+              <li><strong>Best for</strong> ESP, farms, boosts</li>
+            </ul>
+            <div class="mini-code" data-copy-container>
+              <button class="copy-btn floating" type="button">Copy</button>
+<pre><code>Section:CreateToggle({
+    Text = "Auto Farm",
+    State = false,
+    Flag = "AutoFarm",
+    LockGroup = "FarmMaster",
+    OnChanged = function(enabled)
+        getgenv().AutoFarm = enabled
+    end
+})</code></pre>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <header>
+              <span class="tag-pill">Slider</span>
+              <h3>Numeric control</h3>
+              <p>Show live values with suffix text and saved flags.</p>
+            </header>
+            <ul class="demo-meta">
+              <li><strong>API</strong> Section:CreateSlider</li>
+              <li><strong>Best for</strong> Speed, FOV, sensitivity</li>
+            </ul>
+            <div class="mini-code" data-copy-container>
+              <button class="copy-btn floating" type="button">Copy</button>
+<pre><code>local speed = Section:CreateSlider({
+    Text = "Walk Speed",
+    Min = 16,
+    Max = 100,
+    Flag = "WalkSpeed",
+    Suffix = " studs",
+    OnChanged = function(value)
+        humanoid.WalkSpeed = value
+    end
+})</code></pre>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <header>
+              <span class="tag-pill">Dropdown</span>
+              <h3>Multi-select ready</h3>
+              <p>Always returns a table so you can loop selections.</p>
+            </header>
+            <ul class="demo-meta">
+              <li><strong>API</strong> Section:CreateDropdown</li>
+              <li><strong>Best for</strong> Loadouts, filters</li>
+            </ul>
+            <div class="mini-code" data-copy-container>
+              <button class="copy-btn floating" type="button">Copy</button>
+<pre><code>local weapons = Section:CreateDropdown({
+    Text = "Weapons",
+    Values = {"Sword", "Bow", "Staff"},
+    Flag = "Weapons",
+    MultiSelect = true,
+    OnChanged = function(selected)
+        print(table.concat(selected, ", "))
+    end
+})</code></pre>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <header>
+              <span class="tag-pill">Color Picker</span>
+              <h3>RGB + HSV + Hex</h3>
+              <p>Advanced mode mirrors Studio-quality tooling.</p>
+            </header>
+            <ul class="demo-meta">
+              <li><strong>API</strong> Section:CreateColorPicker</li>
+              <li><strong>Best for</strong> Theme accents</li>
+            </ul>
+            <div class="mini-code" data-copy-container>
+              <button class="copy-btn floating" type="button">Copy</button>
+<pre><code>Section:CreateColorPicker({
+    Text = "Accent Color",
+    Flag = "Accent",
+    Advanced = true,
+    Default = Color3.fromRGB(124, 93, 250),
+    OnChanged = function(color)
+        highlight.FillColor = color
+    end
+})</code></pre>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <header>
+              <span class="tag-pill">Keybind</span>
+              <h3>Rebindable hotkeys</h3>
+              <p>Let players set UI toggle, dash, or combat keys.</p>
+            </header>
+            <ul class="demo-meta">
+              <li><strong>API</strong> Section:CreateKeybind</li>
+              <li><strong>Best for</strong> UI toggle, skill casts</li>
+            </ul>
+            <div class="mini-code" data-copy-container>
+              <button class="copy-btn floating" type="button">Copy</button>
+<pre><code>Section:CreateKeybind({
+    Text = "Toggle UI",
+    Default = Enum.KeyCode.K,
+    Flag = "UIKey",
+    IsUIToggle = true,
+    OnChanged = function(key)
+        print("UI toggles on", key.Name)
+    end
+})</code></pre>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <header>
+              <span class="tag-pill">Text Box</span>
+              <h3>Player input</h3>
+              <p>Great for usernames, webhook URLs, or search filters.</p>
+            </header>
+            <ul class="demo-meta">
+              <li><strong>API</strong> Section:CreateTextBox</li>
+              <li><strong>Best for</strong> Targets, messages</li>
+            </ul>
+            <div class="mini-code" data-copy-container>
+              <button class="copy-btn floating" type="button">Copy</button>
+<pre><code>Section:CreateTextBox({
+    Text = "Player Target",
+    PlaceholderText = "Enter name",
+    Flag = "PlayerTarget",
+    OnEnter = function(name)
+        print("Targeting", name)
+    end
+})</code></pre>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <header>
+              <span class="tag-pill">Labels</span>
+              <h3>Status + copy</h3>
+              <p>Pair static labels with paragraphs for inline docs.</p>
+            </header>
+            <ul class="demo-meta">
+              <li><strong>API</strong> Section:CreateLabel / Paragraph</li>
+              <li><strong>Best for</strong> Status, release notes</li>
+            </ul>
+            <div class="mini-code" data-copy-container>
+              <button class="copy-btn floating" type="button">Copy</button>
+<pre><code>Section:CreateLabel({
+    Text = "Status: Ready",
+    Icon = "lucide://check-circle"
+})
+
+Section:CreateParagraph({
+    Text = "Tips:\n- Press K to toggle\n- Save profiles often"
+})</code></pre>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <header>
+              <span class="tag-pill">Divider</span>
+              <h3>Breathe between blocks</h3>
+              <p>Keep high-density layouts readable with subtle lines.</p>
+            </header>
+            <ul class="demo-meta">
+              <li><strong>API</strong> Section:CreateDivider</li>
+              <li><strong>Best for</strong> Grouping controls</li>
+            </ul>
+            <div class="mini-code" data-copy-container>
+              <button class="copy-btn floating" type="button">Copy</button>
+<pre><code>Section:CreateDivider()
+
+Section:CreateSection("Combat")
+    :CreateSlider({ Text = "Damage", Min = 1, Max = 10 })</code></pre>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <header>
+              <span class="tag-pill tag-new">FilterableList</span>
+              <h3>Live-filter scrollable lists</h3>
+              <p>Search through items in real-time. Perfect for item fetchers, player lists, and teleport locations.</p>
+            </header>
+            <ul class="demo-meta">
+              <li><strong>API</strong> Section:CreateFilterableList</li>
+              <li><strong>Best for</strong> Item spawners, player TP</li>
+            </ul>
+            <div class="mini-code" data-copy-container>
+              <button class="copy-btn floating" type="button">Copy</button>
+<pre><code>Section:CreateFilterableList({
+    Text = "Search Items",
+    PlaceholderText = "Type to filter...",
+    Items = {
+        { Text = "Log", Icon = "lucide://tree" },
+        { Text = "Stone", Icon = "lucide://mountain" },
+        { Text = "Iron", Icon = "lucide://gem" }
+    },
+    MaxVisibleItems = 6,
+    OnItemClick = function(item)
+        print("Selected:", item.Text)
+    end
+})</code></pre>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="advanced">
+        <div class="section-heading">
+          <span>Advanced Systems</span>
+          <h2>Ops-Ready Building Blocks</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="glass-card">
+            <h3>Configuration Engine</h3>
+            <p>Every flagged element saves instantly, replays callbacks when configs load, and exposes setters via <code>RvrseUI.Flags</code>. Opt-out per control with <code>FireOnConfigLoad = false</code>.</p>
+            <ul>
+              <li><strong>Manual control:</strong> <code>SaveConfiguration()</code> and <code>LoadConfiguration()</code></li>
+              <li><strong>Profiles:</strong> Built-in manager tab with autosave toggle</li>
+              <li><strong>Env sync:</strong> Mirror values to <code>getgenv()</code> instantly</li>
+            </ul>
+          </article>
+          <article class="glass-card">
+            <h3>Security + Keys</h3>
+            <p>Ship gated hubs without external libraries. Local keys, a licence server, a free-key run and clipboard buttons all configure from one block.</p>
+            <ul>
+              <li><strong>Flows:</strong> Single key, multi-key, URL fetch, or <code>License</code> against your own server</li>
+              <li><strong>Licensed:</strong> <code>License = { Endpoint, BuildId }</code> &mdash; checked once per launch, bound to the device</li>
+              <li><strong>Free keys:</strong> the button appears on its own when the server offers them, and removes itself when it does not</li>
+              <li><strong>Callbacks:</strong> <code>OnKeyValid</code>, <code>OnKeyInvalid</code>, <code>OnAttemptsExhausted</code></li>
+            </ul>
+          </article>
+        </div>
+        <div class="feature-grid" style="margin-top: 32px">
+          <article class="glass-card">
+            <h3>Lucide Everywhere</h3>
+            <p>Tabs, tokens, notifications, and badges share the same resolver so icons never overlap text lanes.</p>
+          </article>
+          <article class="glass-card">
+            <h3>Notification Stack</h3>
+            <p>Priority-aware toasts with success/info/warn/error palettes plus custom Lucide glyphs.</p>
+          </article>
+          <article class="glass-card">
+            <h3>Lock Groups</h3>
+            <p>Master toggles freeze child sliders and buttons while keeping saved values intact.</p>
+          </article>
+          <article class="glass-card">
+            <h3>Above Everything, On Request</h3>
+            <p><code>CreateWindow{ AlwaysOnTop = true }</code> moves every RvrseUI screen into the executor&rsquo;s hidden container so game UI cannot cover it. Off by default, because screens must stay in <code>PlayerGui</code> for hubs that look for them there.</p>
+          </article>
+          <article class="glass-card">
+            <h3>Silent Unless Asked</h3>
+            <p>Nothing is printed to a player&rsquo;s console. <code>RvrseUI:EnableDebug(true)</code> turns the diagnostics on while you are building, and off is the default so your users never see them.</p>
+          </article>
+          <article class="glass-card">
+            <h3>Token Icon Control</h3>
+            <p>Swap the minimize chip globally or per window with lucid, emoji, or asset IDs.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="docs">
+        <div class="section-heading">
+          <span>Developer Docs</span>
+          <h2>Ship RvrseUI Like An Operator</h2>
+          <p>Five precise plays: boot the library, persist configs, lock entry with the built-in key system, send players to your Discord, and close without leaving a trace. No fluff—just execution.</p>
+        </div>
+        <div class="doc-flow">
+          <article class="doc-step">
+            <div class="step-label">01</div>
+            <h3>Boot the library</h3>
+            <p>Drop this at the top of every script. Build tabs/sections, then fire <code>Window:Show()</code> so saved configs hydrate before render.</p>
+            <div class="mini-code" data-copy-container>
+              <button class="copy-btn floating" type="button">Copy</button>
+<pre><code>local RvrseUI = loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/CoderRvrse/RvrseUI/main/RvrseUI.lua"
+))()
+
+local Window = RvrseUI:CreateWindow({
+    Name = "Dashboard",
+    Icon = "lucide://layout-dashboard",
+    Theme = "Dark",
+    ToggleUIKeybind = "K"
+})
+
+local Tab = Window:CreateTab({ Title = "Main", Icon = "lucide://home" })
+local Section = Tab:CreateSection("Player")
+
+Window:Show()</code></pre>
+            </div>
+            <ul class="step-points">
+              <li>Place <code>Window:Show()</code> last so configs hydrate silently.</li>
+              <li>Swap <code>ToggleUIKeybind</code> to your hub hotkey.</li>
+            </ul>
+          </article>
+
+          <article class="doc-step">
+            <div class="step-label">02</div>
+            <h3>Persist every flag</h3>
+            <p>Enable the config manager to hand players autosave, profiles, and manual control without writing extra UI.</p>
+            <div class="mini-code" data-copy-container>
+              <button class="copy-btn floating" type="button">Copy</button>
+<pre><code>local Window = RvrseUI:CreateWindow({
+    ConfigurationSaving = {
+        Enabled = true,
+        FolderName = "MyHub",
+        FileName = "Config.json",
+        AutoSave = true
+    },
+    ConfigurationManager = {
+        Enabled = true,
+        TabName = "Profiles",
+        Icon = "lucide://folder"
+    }
+})
+
+RvrseUI:SaveConfiguration()
+RvrseUI:LoadConfiguration()</code></pre>
+            </div>
+            <ul class="step-points">
+              <li><code>RvrseUI.Flags[flag]:Set(value)</code> updates any element instantly.</li>
+              <li>Use <code>RvrseUI:SetAutoSaveEnabled()</code> for manual snapshots.</li>
+            </ul>
+          </article>
+
+          <article class="doc-step">
+            <div class="step-label">03</div>
+            <h3>Gate entry with keys</h3>
+            <p>Local keys for a simple gate, or <code>License</code> to check every key against your own server. <code>DiscordInvite</code> is named <em>once</em> and both windows pick it up.</p>
+            <div class="mini-code" data-copy-container>
+              <button class="copy-btn floating" type="button">Copy</button>
+<pre><code>local Window = RvrseUI:CreateWindow({
+    Name = "My Hub",
+
+    -- Named ONCE. The main window's badge and the key
+    -- window's footer both read this. Set it to false
+    -- to show no badge at all.
+    DiscordInvite = "https://discord.gg/yourserver",
+
+    KeySystem = true,
+    KeySettings = {
+        Title = "My Hub Access",
+        Note = "Paste your key below",
+        SaveKey = true,
+
+        -- Checked against YOUR server, bound to the
+        -- device, and asked only once per launch.
+        -- BuildId locks a key to this build: leave it
+        -- out and a key that opened another hub is
+        -- refused as WRONG_HUB.
+        License = {
+            Endpoint = "https://your-server/api/v1/licensing/validate",
+            BuildId  = "4dfd04209ec5b7fa",
+        },
+
+        -- Or no server at all: just a list of keys.
+        -- Keys = {"DevKey", "VIPKey"},
+
+        OnKeyValid = function(key)
+            print("Unlocked")
+        end
+    }
+})</code></pre>
+            </div>
+            <ul class="step-points">
+              <li><code>OnKeyValid</code>, <code>OnKeyInvalid</code>, and <code>OnAttemptsExhausted</code> are ready-made hooks.</li>
+              <li><strong>If you use <code>License</code>, set <code>BuildId</code>.</strong> Without it a key that has already opened a different hub is refused as <code>WRONG_HUB</code> &mdash; which a player reads as &ldquo;invalid key&rdquo;.</li>
+              <li>A free-key button appears by itself when your licence server offers free keys, and removes itself when it does not. Opt out with <code>License.FreeKey = false</code>.</li>
+            </ul>
+          </article>
+
+          <article class="doc-step">
+            <div class="step-label">04</div>
+            <h3>Point players at your Discord</h3>
+            <p>One setting, read by every window RvrseUI draws. Tapping the badge copies the invite; there is nothing else to wire up.</p>
+            <div class="mini-code" data-copy-container>
+              <button class="copy-btn floating" type="button">Copy</button>
+<pre><code>-- Your own server
+RvrseUI:CreateWindow({ DiscordInvite = "https://discord.gg/yourserver" })
+
+-- No badge anywhere
+RvrseUI:CreateWindow({ DiscordInvite = false })
+
+-- Left out entirely: the RvrseUI community server is used
+RvrseUI:CreateWindow({ })</code></pre>
+            </div>
+            <ul class="step-points">
+              <li><strong>Leaving it out is a choice too.</strong> An unset <code>DiscordInvite</code> shows the RvrseUI community invite, so set your own &mdash; or <code>false</code> &mdash; if you would rather it did not.</li>
+              <li>Named once in <code>CreateWindow</code>: the main window&rsquo;s badge and the key window&rsquo;s footer both read the same value, so they cannot disagree.</li>
+              <li>The key window&rsquo;s footer also shows the version and build it is about to open, so a player reporting a problem can tell you exactly what they ran.</li>
+            </ul>
+          </article>
+
+          <article class="doc-step">
+            <div class="step-label">05</div>
+            <h3>Close without a trace</h3>
+            <p>However the window closes (X button, <code>Window:Destroy()</code>, <code>RvrseUI:Destroy()</code> or the destroy key), RvrseUI releases everything it started. Hook your own features to the same moment.</p>
+            <div class="mini-code" data-copy-container>
+              <button class="copy-btn floating" type="button">Copy</button>
+<pre><code>local Window = RvrseUI:CreateWindow({
+    Name = "My Hub",
+    TurnOffTogglesOnClose = true, -- ON toggles get OnChanged(false)
+    OnClose = function(reason)
+        print("Hub closed:", reason)
+    end
+})
+
+-- Anything you start, hand to the window:
+Window:Track(game:GetService("RunService").Heartbeat:Connect(function()
+    -- per-frame feature
+end))
+Window:Track(task.spawn(function()
+    while true do task.wait(1) end
+end))
+
+Window:OnClose(function()
+    workspace.Gravity = 196.2 -- undo world changes
+end)</code></pre>
+            </div>
+            <ul class="step-points">
+              <li><code>Window:IsDestroyed()</code> lets loops check if the hub is gone.</li>
+              <li><code>Window:SelectTab(2)</code> switches tabs from code: pass a position, a tab Title, or the tab itself.</li>
+              <li>Per toggle, <code>TurnOffOnClose</code> overrides the window setting.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="doc-links">
+          <p>Need every API? Jump to the exhaustive references.</p>
+          <div class="doc-link-grid">
+            <a class="cta-link" href="https://github.com/CoderRvrse/RvrseUI/tree/main/src" target="_blank" rel="noreferrer">Library source</a>
+            <a class="cta-link" href="https://github.com/CoderRvrse/RvrseUI/blob/main/RvrseUI.lua" target="_blank" rel="noreferrer">RvrseUI.lua</a>
+            <a class="cta-link" href="https://discord.gg/FJxrnAcawn" target="_blank" rel="noreferrer">Community Discord</a>
+            <a class="cta-link" href="https://github.com/CoderRvrse/RvrseUI/issues" target="_blank" rel="noreferrer">Issue tracker</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="resources">
+        <div class="section-heading">
+          <span>Resources</span>
+          <h2>Source, Community, and Support</h2>
+        </div>
+        <div class="resources">
+          <ul>
+            <li>
+              <a href="https://github.com/CoderRvrse/RvrseUI/tree/main/src" target="_blank" rel="noreferrer">Library source</a>
+              <span>The modules RvrseUI.lua is built from</span>
+            </li>
+            <li>
+              <a href="https://discord.gg/FJxrnAcawn" target="_blank" rel="noreferrer">Community Discord</a>
+              <span>Questions, help, and new releases</span>
+            </li>
+            <li>
+              <a href="https://github.com/CoderRvrse/RvrseUI/issues" target="_blank" rel="noreferrer">Issue Tracker</a>
+              <span>Report bugs, request features, collaborate</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <div class="highlight-card">
+          <div>
+            <h3>Ready to build?</h3>
+            <p>
+              Clone the repo, paste the quick start snippet, and ship dashboards with a production
+              polish that feels like a premium executor UI.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a class="cta" href="https://github.com/CoderRvrse/RvrseUI" target="_blank" rel="noreferrer">Open on GitHub</a>
+            <a href="https://github.com/CoderRvrse/RvrseUI/blob/main/RvrseUI.lua" target="_blank" rel="noreferrer">Download monolith</a>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>RvrseUI v4.10.3 &middot; MIT License &middot; Built by CoderRvrse</p>
+        <p>GitHub Pages site generated from the /docs folder.</p>
+      </footer>
+    </div>
+    <button class="back-to-top" type="button" aria-label="Back to top">
+      Back to top
+    </button>
+    <script>
+      const copyButtons = document.querySelectorAll(".copy-btn");
+
+      copyButtons.forEach((button) => {
+        const defaultLabel = button.textContent;
+
+        button.addEventListener("click", async () => {
+          const container = button.closest("[data-copy-container]");
+          const codeElement = container ? container.querySelector("code") : null;
+          if (!codeElement) {
+            return;
+          }
+
+          const text = codeElement.innerText.trim();
+          if (!text) {
+            return;
+          }
+
+          try {
+            await navigator.clipboard.writeText(text);
+            button.classList.add("copied");
+            button.textContent = "Copied";
+            setTimeout(() => {
+              button.classList.remove("copied");
+              button.textContent = defaultLabel;
+            }, 1600);
+          } catch (error) {
+            console.error("Copy failed", error);
+          }
+        });
+      });
+
+      const nav = document.querySelector("nav");
+      const backToTopBtn = document.querySelector(".back-to-top");
+
+      const handleScrollState = () => {
+        const y = window.scrollY;
+        if (nav) {
+          nav.classList.toggle("nav-condensed", y > 60);
+        }
+        if (backToTopBtn) {
+          backToTopBtn.classList.toggle("visible", y > 600);
+        }
+      };
+
+      window.addEventListener("scroll", handleScrollState, { passive: true });
+      handleScrollState();
+
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+    </script>
+  </body>
+</html>
