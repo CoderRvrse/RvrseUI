@@ -1,5 +1,36 @@
 # RvrseUI Releases
 
+## Version 4.10.3 "Tablet Touch" - A Scroll Is Not A Tap
+**Release Date**: December 2, 2026
+**Build**: 20261202a
+**Hash**: `RVTABLET103`
+
+A hub owner on a tablet: toggles turned on and off without being touched, the
+scroll bar was hard to use, and the window was too tall.
+
+### Toggles (`src/SectionBuilder.lua`)
+- **A scroll switched them.** A Toggle flipped on the first touch of its row,
+  so a scroll that started on a row, or a touch that stopped a gliding page,
+  flipped it. New `dependencies.onTap`: press and release on the same card,
+  moved 10 px or less, and the page still since 0.1 s before the press.
+
+### Tab pages (`src/TabBuilder.lua`)
+- Scroll up and down only; the bar sits beside the content and is 10 px wide
+  on a touch-only screen (6 otherwise).
+
+### The window (`src/WindowBuilder.lua`)
+- **A touch screen held sideways gets a landscape window**, 640x384, instead
+  of 580x480, which filled nine tenths of a tablet's room below the top bar.
+  A phone held sideways still takes the height it has room for, now 640 wide.
+  Upright screens and desktops are unchanged.
+
+### Tests
+Scenario `touchtap`: a drag from a row and a touch that stops a gliding page
+flip nothing, a still tap flips once. Scenario `mobile`: a phone sideways is
+640 wide, a 959x599 tablet is 640x384. Both fail on 4.10.2.
+
+---
+
 ## Version 4.10.2 "Smooth Bubbles" - Nothing Works Unseen
 **Release Date**: November 22, 2026
 **Build**: 20261122a

@@ -1,5 +1,5 @@
--- RvrseUI v4.10.2 | Modern Professional UI Framework
--- Compiled from modular architecture (build 20261122a)
+-- RvrseUI v4.10.3 | Modern Professional UI Framework
+-- Compiled from modular architecture (build 20261202a)
 
 -- Features: Lucide icon system, Organic Particle System, Unified Dropdowns, ColorPicker, Key System, Spring Animations, FilterableList, Lifecycle API
 -- API: CreateWindow → CreateTab → CreateSection → {All 11 Elements}
@@ -40,10 +40,10 @@ Version = {}
 Version.Data = {
 	Major = 4,
 	Minor = 10,
-	Patch = 2,
-	Build = "20261122a",  -- YYYYMMDD format
-	Full = "4.10.2",
-	Hash = "RVSMOOTH102",  -- Release hash for integrity verification
+	Patch = 3,
+	Build = "20261202a",  -- YYYYMMDD format
+	Full = "4.10.3",
+	Hash = "RVTABLET103",  -- Release hash for integrity verification
 	Channel = "Stable"   -- Stable, Beta, Dev
 }
 
@@ -11337,6 +11337,10 @@ function WindowBuilder:CreateWindow(RvrseUI, cfg, host)
 		local wantWidth, wantHeight = baseWidth, baseHeight
 		if isMobile and viewport.Y > viewport.X then
 			wantWidth, wantHeight = 380, 520
+		elseif isMobile then
+			-- v4.10.3: a touch screen held sideways gets a landscape window (a tablet's
+			-- 580x480 filled nine tenths of the room below the bar). A phone stays room-limited.
+			wantWidth, wantHeight = 640, 384
 		end
 		local width = math.min(wantWidth, viewport.X - SCREEN_MARGIN * 2)
 		local height = math.min(wantHeight, viewport.Y - top - SCREEN_MARGIN * 2)

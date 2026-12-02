@@ -2,17 +2,17 @@
   "version": {
     "major": 4,
     "minor": 10,
-    "patch": 2,
-    "full": "4.10.2",
-    "build": "20261122a",
-    "hash": "RVSMOOTH102",
+    "patch": 3,
+    "full": "4.10.3",
+    "build": "20261202a",
+    "hash": "RVTABLET103",
     "channel": "Stable"
   },
   "release": {
-    "date": "2026-11-22",
-    "name": "Smooth Bubbles",
-    "codename": "Nothing Works Unseen",
-    "notes": "Smoother with the bubbles on, and toasts that never pile up. The bubble effect kept its full per-frame work while the window was hidden or minimized; it now does nothing until the window shows again. Its lag guard could never act: a fixed floor of 20 (phone) or 40 bubbles overruled it, so a game at 5 fps still animated them all; the floor now shrinks with the frame rate, and at a normal frame rate the counts are what they were. Each bubble wrote three properties every frame (its colour never changes); now only its position, and its transparency while it fades. Notifications: at most 4 on screen, and a repeat of a card still showing counts up on it instead of stacking another card."
+    "date": "2026-12-02",
+    "name": "Tablet Touch",
+    "codename": "A Scroll Is Not A Tap",
+    "notes": "Made for tablets. A toggle flipped on the first touch of its row, so a scroll that started on a row, or a touch that stopped a gliding page, switched it; it now flips only on a still tap. Tab pages scroll up and down only, with a wider scroll bar on touch screens. A touch screen held sideways gets a landscape window, 640x384, instead of 580x480, which filled nine tenths of a tablet's room below the top bar; a phone held sideways keeps the full height it has room for, now 640 wide."
   },
   "compatibility": {
     "roblox": "Latest",
@@ -679,6 +679,16 @@
         "Changed: a bubble's sideways sway strength (8-18 px/s) is chosen once at spawn; it was a new random number every frame, extra work and a visible jitter. The soft-glow UIGradient is enabled only on bubbles of 18 px and up, as its own comment always said.",
         "Fixed: notifications had no limit. A hub notifying in a burst stacked a card per call -- 6-8 instances, two tweens in and two out, and the column laid out again on every add and remove -- most of them off the top of the screen. At most 4 are shown now (the oldest leaves for a new one), and a notification identical to a card still showing (Title, Message and Type) counts up on that card ('Title  x3') and keeps it a little longer instead of stacking another.",
         "Tests: harness scenario 'perf' -- 10 identical notifications make 1 card reading 'Same  x10'; a burst of 10 leaves at most 4 on screen and none after their time; with the window hidden, not one bubble moves. It fails on 4.10.1 in all four ways (10 cards, no count, 10 on screen, 20 of 20 bubbles moving while hidden)."
+      ]
+    },
+    "4.10.3": {
+      "date": "2026-12-02",
+      "hash": "RVTABLET103",
+      "changes": [
+        "Fixed: a Toggle flipped on the first touch of its row (InputBegan on the whole card), so on a tablet a scroll that started on a row, or a touch that stopped a gliding page, switched it. New dependencies.onTap (SectionBuilder): press and release on the same card, moved 10 px or less, and the page's CanvasPosition unchanged since 0.1 s before the press.",
+        "Changed: tab pages scroll up and down only (ScrollingDirection Y), the bar sits beside the content (VerticalScrollBarInset ScrollBar), and it is 10 px wide on a touch-only screen (6 otherwise).",
+        "Changed: a touch screen held sideways asks for a landscape window, 640x384, instead of 580x480. On a Galaxy Tab A9+ (959x599, top bar 58) 580x480 filled nine tenths of the room below the bar. A phone held sideways is still limited by its room (750x381: 640x307 with a 58 bar); a screen held upright and a desktop are unchanged.",
+        "Tests: harness scenario 'touchtap' (a drag that starts on a row and a touch that stops a gliding page flip nothing; a still tap flips once) fails on 4.10.2. Scenario 'mobile' now checks the phone sideways at 640 wide and a 959x599 tablet at 640x384; both fail on 4.10.2."
       ]
     }
   },

@@ -465,6 +465,10 @@ function WindowBuilder:CreateWindow(RvrseUI, cfg, host)
 		local wantWidth, wantHeight = baseWidth, baseHeight
 		if isMobile and viewport.Y > viewport.X then
 			wantWidth, wantHeight = 380, 520
+		elseif isMobile then
+			-- v4.10.3: a touch screen held sideways gets a landscape window (a tablet's
+			-- 580x480 filled nine tenths of the room below the bar). A phone stays room-limited.
+			wantWidth, wantHeight = 640, 384
 		end
 		local width = math.min(wantWidth, viewport.X - SCREEN_MARGIN * 2)
 		local height = math.min(wantHeight, viewport.Y - top - SCREEN_MARGIN * 2)

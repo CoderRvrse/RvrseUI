@@ -604,7 +604,7 @@ elseif H_SCENARIO == "mobile" then
 		return x1 - x0, y1 - y0
 	end
 	local w, h = fits("sideways")
-	H.check(w == 580 and h == 381 - MOBILE_INSET - 16, ("sideways: window %dx%d (want 580x%d)"):format(w, h, 381 - MOBILE_INSET - 16))
+	H.check(w == 640 and h == 381 - MOBILE_INSET - 16, ("sideways: window %dx%d (want 640x%d)"):format(w, h, 381 - MOBILE_INSET - 16))
 	do -- centred in the room below the top bar: the same gap above and below
 		local _, y0, _, y1 = box(H.windowRoot("Harness Hub A"))
 		H.check(math.abs((y0 - MOBILE_INSET) - (M.Viewport.Y - y1)) <= 1,
@@ -629,14 +629,20 @@ elseif H_SCENARIO == "mobile" then
 	end
 	M.runThread(function() if preview then M.click(preview) end end, 5)
 	M.run(1)
-	-- turned upright: the screen changes size and the window is fitted again
-	setScreen(381, 750)
 	local function sizesChanged()
 		for _, d in pairs(M.D) do
 			local sig = d.propSignals and d.propSignals.AbsoluteSize
 			if sig then M.fireSignal(sig) end
 		end
 	end
+	-- v4.10.3: a tablet held sideways (Galaxy Tab A9+, 959x599): landscape, not 580x480
+	setScreen(959, 599)
+	M.runThread(sizesChanged, 5)
+	M.run(0.5)
+	w, h = fits("tablet")
+	H.check(w == 640 and h == 384, ("tablet: window %dx%d (want 640x384)"):format(w, h))
+	-- turned upright: the screen changes size and the window is fitted again
+	setScreen(381, 750)
 	M.runThread(sizesChanged, 5)
 	M.run(0.5)
 	M.runThread(sizesChanged, 5) -- and the cards follow the window
