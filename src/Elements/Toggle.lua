@@ -143,29 +143,27 @@ function Toggle.Create(o, dependencies)
 	end
 	visual()
 
-	-- Click/tap interaction
-	f.InputBegan:Connect(function(io)
-		if io.UserInputType == Enum.UserInputType.MouseButton1 or io.UserInputType == Enum.UserInputType.Touch then
-			if lockedNow() then return end
+	-- Click/tap interaction (v4.10.3: a real tap only, never the start of a scroll)
+	dependencies.onTap(f, function()
+		if lockedNow() then return end
 
-			state = not state
+		state = not state
 
-			-- Multiple effects on toggle
-			if state then
-				Animator:Shimmer(shell, Theme) -- Shimmer on activate
-			end
-
-			-- Quick pulse
-			Animator:Pulse(dot, 1.1, Animator.Spring.Lightning)
-
-			visual()
-
-			if controlsGroup then
-				RvrseUI.Store:SetLocked(controlsGroup, state)
-			end
-			if o.OnChanged then task.spawn(o.OnChanged, state) end
-			if o.Flag then RvrseUI:_autoSave() end
+		-- Multiple effects on toggle
+		if state then
+			Animator:Shimmer(shell, Theme) -- Shimmer on activate
 		end
+
+		-- Quick pulse
+		Animator:Pulse(dot, 1.1, Animator.Spring.Lightning)
+
+		visual()
+
+		if controlsGroup then
+			RvrseUI.Store:SetLocked(controlsGroup, state)
+		end
+		if o.OnChanged then task.spawn(o.OnChanged, state) end
+		if o.Flag then RvrseUI:_autoSave() end
 	end)
 
 	-- Hover effects

@@ -130,7 +130,12 @@ function TabBuilder.CreateTab(t, dependencies)
 	page.BorderSizePixel = 0
 	page.Position = UDim2.new(0, 0, 0, 0)
 	page.Size = UDim2.new(1, 0, 1, 0)
-	page.ScrollBarThickness = 6
+	-- v4.10.3 (tablets): up and down only (a thumb's drag is never straight), the
+	-- cards end where the bar begins, and a touch screen gets a bar a thumb can see.
+	local UIS = game:GetService("UserInputService")
+	page.ScrollingDirection = Enum.ScrollingDirection.Y
+	page.VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar
+	page.ScrollBarThickness = (UIS.TouchEnabled and not UIS.MouseEnabled) and 10 or 6
 	page.ScrollBarImageColor3 = pal2.Border
 	page.CanvasSize = UDim2.new(0, 0, 0, 0)
 	page.AutomaticCanvasSize = Enum.AutomaticSize.Y

@@ -6740,29 +6740,27 @@ function Toggle.Create(o, dependencies)
 	end
 	visual()
 
-	-- Click/tap interaction
-	f.InputBegan:Connect(function(io)
-		if io.UserInputType == Enum.UserInputType.MouseButton1 or io.UserInputType == Enum.UserInputType.Touch then
-			if lockedNow() then return end
+	-- Click/tap interaction (v4.10.3: a real tap only, never the start of a scroll)
+	dependencies.onTap(f, function()
+		if lockedNow() then return end
 
-			state = not state
+		state = not state
 
-			-- Multiple effects on toggle
-			if state then
-				Animator:Shimmer(shell, Theme) -- Shimmer on activate
-			end
-
-			-- Quick pulse
-			Animator:Pulse(dot, 1.1, Animator.Spring.Lightning)
-
-			visual()
-
-			if controlsGroup then
-				RvrseUI.Store:SetLocked(controlsGroup, state)
-			end
-			if o.OnChanged then task.spawn(o.OnChanged, state) end
-			if o.Flag then RvrseUI:_autoSave() end
+		-- Multiple effects on toggle
+		if state then
+			Animator:Shimmer(shell, Theme) -- Shimmer on activate
 		end
+
+		-- Quick pulse
+		Animator:Pulse(dot, 1.1, Animator.Spring.Lightning)
+
+		visual()
+
+		if controlsGroup then
+			RvrseUI.Store:SetLocked(controlsGroup, state)
+		end
+		if o.OnChanged then task.spawn(o.OnChanged, state) end
+		if o.Flag then RvrseUI:_autoSave() end
 	end)
 
 	-- Hover effects
@@ -10358,6 +10356,36 @@ function SectionBuilder.CreateSection(sectionTitle, page, dependencies)
 		fit()
 	end
 
+	-- ✅ v4.10.3 (tablets): a TAP is a press and release on the same card with the
+	-- finger still and the page not moving. Toggles flipped on the first touch of
+	-- a card, so starting a scroll on one -- or touching the page to stop it
+	-- gliding -- switched it ("it turns on without even touching it").
+	-- TAP_SLOP is how far a finger wobbles on a real tap.
+	local TAP_SLOP = 10
+	local lastScroll = -math.huge
+	page:GetPropertyChangedSignal("CanvasPosition"):Connect(function()
+		lastScroll = os.clock()
+	end)
+	local function onTap(target, fn)
+		local pressType, pressPos, pressAt
+		target.InputBegan:Connect(function(io)
+			local t = io.UserInputType
+			if t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.Touch then
+				pressType, pressPos, pressAt = t, io.Position, os.clock()
+			end
+		end)
+		target.InputEnded:Connect(function(io)
+			if io.UserInputType ~= pressType then
+				return
+			end
+			pressType = nil
+			-- the page moved during the press, or was still gliding 0.1 s before it
+			if (io.Position - pressPos).Magnitude <= TAP_SLOP and lastScroll < pressAt - 0.1 then
+				fn()
+			end
+		end)
+	end
+
 	-- ✅ v4.5.2: a card that holds wrapped text is as tall as its text really is
 	-- (it used to guess 50 characters a line, which cut the text on a phone).
 	-- ✅ v4.10.1: the height is MEASURED (TextService), never read back from the
@@ -10416,6 +10444,7 @@ function SectionBuilder.CreateSection(sectionTitle, page, dependencies)
 		return {
 			card = card,
 			fitRow = fitRow,
+			onTap = onTap,
 			fitHeight = fitHeight,
 			corner = corner,
 			stroke = stroke,
@@ -10644,7 +10673,12 @@ function TabBuilder.CreateTab(t, dependencies)
 	page.BorderSizePixel = 0
 	page.Position = UDim2.new(0, 0, 0, 0)
 	page.Size = UDim2.new(1, 0, 1, 0)
-	page.ScrollBarThickness = 6
+	-- v4.10.3 (tablets): up and down only (a thumb's drag is never straight), the
+	-- cards end where the bar begins, and a touch screen gets a bar a thumb can see.
+	local UIS = game:GetService("UserInputService")
+	page.ScrollingDirection = Enum.ScrollingDirection.Y
+	page.VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar
+	page.ScrollBarThickness = (UIS.TouchEnabled and not UIS.MouseEnabled) and 10 or 6
 	page.ScrollBarImageColor3 = pal2.Border
 	page.CanvasSize = UDim2.new(0, 0, 0, 0)
 	page.AutomaticCanvasSize = Enum.AutomaticSize.Y

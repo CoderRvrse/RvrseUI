@@ -3,7 +3,7 @@
 -- and fails if anything RvrseUI made is still running or still on screen.
 -- Works against old builds (no lifecycle API) and new ones (OnClose etc.):
 -- scenarios that need the v4.5.0 lifecycle API FAIL on builds without it.
--- SCENARIOS: x,destroy,rvrseui,escape,two,overlays,reopen,togglesoff,track,selecttab,quiet,textfit,mobile,ontop,ontop_hidden,ontop_coregui,ontop_playergui,discord,perf
+-- SCENARIOS: x,destroy,rvrseui,escape,two,overlays,reopen,togglesoff,touchtap,track,selecttab,quiet,textfit,mobile,ontop,ontop_hidden,ontop_coregui,ontop_playergui,discord,perf
 local H = { fails = {} }
 
 function H.check(ok, what)
@@ -353,6 +353,31 @@ elseif H_SCENARIO == "togglesoff" then
 		local data = M.json.decode(savedAfter)
 		H.check(data["Harness Hub A_t"] == true, "saved config lost the toggle's ON state after close (" .. tostring(data["Harness Hub A_t"]) .. ")")
 	end
+elseif H_SCENARIO == "touchtap" then
+	-- v4.10.3: only a still tap flips a toggle. A touch that drags (a scroll), or
+	-- that lands while the page is still gliding (stopping it), must not.
+	local card, page = H.findCard("Toggle"), H.pageOf("Toggle")
+	local function touch(from, to)
+		local io = M.input({ UserInputType = M.Enum.UserInputType.Touch, Position = from })
+		M.fire(card, "InputBegan", io)
+		io.Position = to
+		io.UserInputState = M.Enum.UserInputState.End
+		M.fire(card, "InputEnded", io)
+		M.run(0.2)
+	end
+	if H.check(card ~= nil and page ~= nil, "toggle card or its page not found") then
+		S.ui1.calls = {}
+		M.runThread(function() touch(M.V3(100, 200, 0), M.V3(100, 140, 0)) end, 5)
+		H.check(#S.ui1.calls == 0, "a touch that dragged 60 px (a scroll) flipped the toggle")
+		M.run(0.2)
+		M.runThread(function() page.CanvasPosition = M.V2(0, 30); touch(M.V3(100, 200, 0), M.V3(100, 200, 0)) end, 5)
+		H.check(#S.ui1.calls == 0, "a touch that stopped a gliding page flipped the toggle")
+		M.run(0.2)
+		M.runThread(function() touch(M.V3(100, 200, 0), M.V3(104, 203, 0)) end, 5)
+		H.check(table.find(S.ui1.calls, "toggle=true") ~= nil, "a still tap (5 px wobble) did not flip the toggle")
+		H.log("touch: a drag, a stop and a tap gave %s", table.concat(S.ui1.calls, ","))
+	end
+	H.close("x", S.W1, "Harness Hub A")
 elseif H_SCENARIO == "track" then
 	local hits = { input = 0, beat = 0, loop = 0, fn = 0 }
 	M.runThread(function()
