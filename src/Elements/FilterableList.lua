@@ -62,7 +62,7 @@ function FilterableList.Create(o, dependencies)
 	f.BorderSizePixel = 0
 	f.Size = UDim2.new(1, 0, 0, totalHeight)
 	f.AutomaticSize = Enum.AutomaticSize.Y
-	f.Parent = dependencies.card and dependencies.card(0).Parent or nil
+	f.Parent = dependencies.container -- card(0) here left an empty card (a 1px line) in the section
 	corner(f, 10)
 	stroke(f, pal3.Border, 1)
 
@@ -220,6 +220,7 @@ function FilterableList.Create(o, dependencies)
 	local filteredItems = {}
 	local itemButtons = {}
 	local currentQuery = ""
+	local builtQuery = nil -- the query the list was last built for
 	local debounceThread = nil
 	local isFocused = false
 
@@ -402,8 +403,11 @@ function FilterableList.Create(o, dependencies)
 		-- Update count
 		updateCount(#filteredItems, #items)
 
-		-- Reset scroll position
-		listScroll.CanvasPosition = Vector2.new(0, 0)
+		-- A new query starts from the top; a refresh (SetItems, AddItem...) keeps the player's place
+		if query ~= builtQuery then
+			builtQuery = query
+			listScroll.CanvasPosition = Vector2.new(0, 0)
+		end
 	end
 
 	-- Debounced filter

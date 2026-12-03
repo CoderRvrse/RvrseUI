@@ -2,15 +2,15 @@
   "version": {
     "major": 4,
     "minor": 10,
-    "patch": 5,
-    "full": "4.10.5",
-    "build": "20261203a",
-    "hash": "RVSAME105",
+    "patch": 6,
+    "full": "4.10.6",
+    "build": "20261203b",
+    "hash": "RVSCROLL106",
     "channel": "Stable"
   },
   "release": {
     "date": "2026-12-03",
-    "name": "Same Text"
+    "name": "Keep Scroll"
   },
   "compatibility": {
     "roblox": "Latest",

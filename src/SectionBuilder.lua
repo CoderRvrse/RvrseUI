@@ -228,6 +228,7 @@ function SectionBuilder.CreateSection(sectionTitle, page, dependencies)
 	local function getElementDeps()
 		return {
 			card = card,
+			container = container,
 			fitRow = fitRow,
 			onTap = onTap,
 			fitHeight = fitHeight,

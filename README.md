@@ -5,7 +5,7 @@
 A UI library for Roblox: windows, tabs, controls, a key system, themes and
 saved settings, in one file.
 
-**Current release: v4.10.5**
+**Current release: v4.10.6**
 
 ```lua
 local RvrseUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/CoderRvrse/RvrseUI/main/RvrseUI.lua"))()
