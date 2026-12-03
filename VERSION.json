@@ -2,15 +2,15 @@
   "version": {
     "major": 4,
     "minor": 10,
-    "patch": 3,
-    "full": "4.10.3",
-    "build": "20261202a",
-    "hash": "RVTABLET103",
+    "patch": 4,
+    "full": "4.10.4",
+    "build": "20261202b",
+    "hash": "RVQUIET104",
     "channel": "Stable"
   },
   "release": {
     "date": "2026-12-02",
-    "name": "Tablet Touch"
+    "name": "Quiet Close"
   },
   "compatibility": {
     "roblox": "Latest",

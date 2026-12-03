@@ -1,5 +1,5 @@
--- RvrseUI v4.10.3 | Modern Professional UI Framework
--- Compiled from modular architecture (build 20261202a)
+-- RvrseUI v4.10.4 | Modern Professional UI Framework
+-- Compiled from modular architecture (build 20261202b)
 
 -- Features: Lucide icon system, Organic Particle System, Unified Dropdowns, ColorPicker, Key System, Spring Animations, FilterableList, Lifecycle API
 -- API: CreateWindow → CreateTab → CreateSection → {All 11 Elements}
@@ -40,10 +40,10 @@ Version = {}
 Version.Data = {
 	Major = 4,
 	Minor = 10,
-	Patch = 3,
-	Build = "20261202a",  -- YYYYMMDD format
-	Full = "4.10.3",
-	Hash = "RVTABLET103",  -- Release hash for integrity verification
+	Patch = 4,
+	Build = "20261202b",  -- YYYYMMDD format
+	Full = "4.10.4",
+	Hash = "RVQUIET104",  -- Release hash for integrity verification
 	Channel = "Stable"   -- Stable, Beta, Dev
 }
 
@@ -14119,7 +14119,7 @@ function RvrseUI:Destroy()
             Particles = Particles
         })
     end
-    print("[RvrseUI] All interfaces destroyed")
+    Debug:Print("All interfaces destroyed")
 end
 
 function RvrseUI:ToggleVisibility()

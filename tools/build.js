@@ -407,7 +407,7 @@ function RvrseUI:Destroy()
             Particles = Particles
         })
     end
-    print("[RvrseUI] All interfaces destroyed")
+    Debug:Print("All interfaces destroyed")
 end
 
 function RvrseUI:ToggleVisibility()

@@ -58,7 +58,6 @@ local VERSION_FULL, VERSION_BUILD = versionInfo()
 local HEADER = [[-- RvrseUI v]] .. VERSION_FULL .. [[ | Modern Professional UI Framework
 -- Compiled from modular architecture (build ]] .. VERSION_BUILD .. [[)
 
-
 -- Features: Lucide icon system, Organic Particle System, Unified Dropdowns, ColorPicker, Key System, Spring Animations, FilterableList, Lifecycle API
 -- API: CreateWindow → CreateTab → CreateSection → {All 11 Elements}
 -- Extras: Spore Bubble particles, Notify system, Theme switcher, LockGroup, Drag-to-move, Config persistence
@@ -411,7 +410,7 @@ function RvrseUI:Destroy()
             Particles = Particles
         })
     end
-    print("[RvrseUI] All interfaces destroyed")
+    Debug:Print("All interfaces destroyed")
 end
 
 function RvrseUI:ToggleVisibility()
@@ -532,8 +531,10 @@ end
 Notifications:SetContext(RvrseUI)
 ]]
 
+-- Binary mode: on Windows, text mode writes every line ending as CRLF, and
+-- the build has to come out byte for byte the same as tools/build.js.
 local function readFile(path)
-    local file = io.open(path, "r")
+    local file = io.open(path, "rb")
     if not file then
         error("Failed to read module: " .. path)
     end
@@ -543,7 +544,7 @@ local function readFile(path)
 end
 
 local function writeFile(path, contents)
-    local file = io.open(path, "w")
+    local file = io.open(path, "wb")
     if not file then
         error("Failed to write file: " .. path)
     end
