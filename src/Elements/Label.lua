@@ -148,7 +148,11 @@ function Label.Create(o, dependencies)
 
 	local labelAPI = {
 		Set = function(_, txt)
-			lbl.Text = tostring(txt)
+			-- v4.10.5: only a real change is written; hubs re-Set the same line on every tick
+			local s = tostring(txt)
+			if lbl.Text ~= s then
+				lbl.Text = s
+			end
 		end,
 		Get = function()
 			return lbl.Text

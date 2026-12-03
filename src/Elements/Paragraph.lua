@@ -45,6 +45,10 @@ function Paragraph.Create(o, dependencies)
 
 	local paragraphAPI = {
 		Set = function(_, txt)
+			-- v4.10.5: the same text again changes nothing, so write nothing
+			if lbl.Text == txt then
+				return
+			end
 			lbl.Text = txt
 			if not fitHeight then
 				local newLines = math.ceil(#txt / 50)

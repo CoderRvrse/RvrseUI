@@ -1,5 +1,5 @@
--- RvrseUI v4.10.4 | Modern Professional UI Framework
--- Compiled from modular architecture (build 20261202b)
+-- RvrseUI v4.10.5 | Modern Professional UI Framework
+-- Compiled from modular architecture (build 20261203a)
 
 -- Features: Lucide icon system, Organic Particle System, Unified Dropdowns, ColorPicker, Key System, Spring Animations, FilterableList, Lifecycle API
 -- API: CreateWindow → CreateTab → CreateSection → {All 11 Elements}
@@ -40,10 +40,10 @@ Version = {}
 Version.Data = {
 	Major = 4,
 	Minor = 10,
-	Patch = 4,
-	Build = "20261202b",  -- YYYYMMDD format
-	Full = "4.10.4",
-	Hash = "RVQUIET104",  -- Release hash for integrity verification
+	Patch = 5,
+	Build = "20261203a",  -- YYYYMMDD format
+	Full = "4.10.5",
+	Hash = "RVSAME105",  -- Release hash for integrity verification
 	Channel = "Stable"   -- Stable, Beta, Dev
 }
 
@@ -6537,7 +6537,8 @@ function Button.Create(o, dependencies)
 			-- Rayfield-compatible Set method
 			-- text: Main button text (required)
 			-- interactText: Optional secondary text (not used in current design)
-			if text then
+			-- v4.10.5: only a real change is written
+			if text and textLabel.Text ~= text then
 				textLabel.Text = text
 				currentText = text
 			end
@@ -9477,7 +9478,11 @@ function Label.Create(o, dependencies)
 
 	local labelAPI = {
 		Set = function(_, txt)
-			lbl.Text = tostring(txt)
+			-- v4.10.5: only a real change is written; hubs re-Set the same line on every tick
+			local s = tostring(txt)
+			if lbl.Text ~= s then
+				lbl.Text = s
+			end
 		end,
 		Get = function()
 			return lbl.Text
@@ -9579,6 +9584,10 @@ function Paragraph.Create(o, dependencies)
 
 	local paragraphAPI = {
 		Set = function(_, txt)
+			-- v4.10.5: the same text again changes nothing, so write nothing
+			if lbl.Text == txt then
+				return
+			end
 			lbl.Text = txt
 			if not fitHeight then
 				local newLines = math.ceil(#txt / 50)

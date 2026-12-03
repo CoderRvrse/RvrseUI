@@ -9,10 +9,10 @@ local Version = {}
 Version.Data = {
 	Major = 4,
 	Minor = 10,
-	Patch = 4,
-	Build = "20261202b",  -- YYYYMMDD format
-	Full = "4.10.4",
-	Hash = "RVQUIET104",  -- Release hash for integrity verification
+	Patch = 5,
+	Build = "20261203a",  -- YYYYMMDD format
+	Full = "4.10.5",
+	Hash = "RVSAME105",  -- Release hash for integrity verification
 	Channel = "Stable"   -- Stable, Beta, Dev
 }
 

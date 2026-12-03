@@ -312,7 +312,8 @@ function Button.Create(o, dependencies)
 			-- Rayfield-compatible Set method
 			-- text: Main button text (required)
 			-- interactText: Optional secondary text (not used in current design)
-			if text then
+			-- v4.10.5: only a real change is written
+			if text and textLabel.Text ~= text then
 				textLabel.Text = text
 				currentText = text
 			end
